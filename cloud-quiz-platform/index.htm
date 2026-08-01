@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudQuiz AI – Learn, Compete, Improve</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#2563EB;--teal:#14B8A6;--bg:#F8FAFC;--white:#fff;
+  --dark:#0F172A;--text:#1E293B;--muted:#64748B;--border:#E2E8F0;
+  --green:#22C55E;--red:#EF4444;--yellow:#F59E0B;
+  --grad:linear-gradient(135deg,#2563EB,#14B8A6);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif}
+.hidden{display:none!important}
+
+/* ── NAV ── */
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 48px;background:var(--white);box-shadow:0 1px 12px rgba(0,0,0,.07);position:sticky;top:0;z-index:999}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--blue)}
+.nav-user{display:flex;align-items:center;gap:16px}
+.nav-user span{font-size:14px;color:var(--muted)}
+.nav-user button{background:none;border:1.5px solid var(--border);padding:7px 16px;border-radius:8px;cursor:pointer;font-size:13px;font-family:'Inter',sans-serif;color:var(--text);transition:.2s}
+.nav-user button:hover{border-color:var(--blue);color:var(--blue)}
+
+/* ── SCREENS ── */
+.screen{display:none;animation:fadeIn .3s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── LANDING ── */
+#landing{background:linear-gradient(160deg,#EFF6FF 0%,#F0FDFA 60%,#EFF6FF 100%);min-height:100vh;padding-top:0}
+.hero{text-align:center;padding:96px 24px 80px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,.09);color:var(--blue);padding:8px 18px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:28px}
+.hero h1{font-size:58px;font-weight:700;line-height:1.12;color:var(--dark);margin-bottom:20px}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:18px;color:var(--muted);max-width:540px;margin:0 auto 40px;line-height:1.7}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{padding:13px 30px;border-radius:10px;font-size:15px;font-weight:600;font-family:'Space Grotesk',sans-serif;cursor:pointer;border:none;transition:.22s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 4px 20px rgba(37,99,235,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(37,99,235,.38)}
+.btn-secondary{background:var(--white);color:var(--blue);border:2px solid var(--blue)}
+.btn-secondary:hover{background:#EFF6FF}
+.btn-sm{padding:10px 22px;font-size:14px;border-radius:8px}
+.btn-outline{background:none;border:1.5px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+
+.feat-section{padding:80px 48px;text-align:center}
+.feat-section h2{font-size:36px;margin-bottom:12px}
+.feat-section p{color:var(--muted);margin-bottom:48px;font-size:16px}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:1000px;margin:0 auto}
+.feat-card{background:var(--white);border-radius:16px;padding:28px 20px;box-shadow:0 4px 18px rgba(0,0,0,.06);transition:.25s;border:2px solid transparent}
+.feat-card:hover{border-color:var(--blue);transform:translateY(-4px)}
+.feat-card .ic{font-size:38px;margin-bottom:12px}
+.feat-card h3{font-size:15px;font-weight:600}
+
+.stats-bar{background:var(--grad);padding:52px 48px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat h2{font-size:44px;font-weight:700;color:#fff}
+.stat p{color:rgba(255,255,255,.8);font-size:15px;margin-top:4px}
+
+/* ── AUTH ── */
+.auth-wrap{min-height:calc(100vh - 64px);display:flex;align-items:center;justify-content:center;padding:40px 20px;background:linear-gradient(135deg,#EFF6FF,#F0FDFA)}
+.auth-card{background:var(--white);border-radius:22px;padding:48px;width:100%;max-width:460px;box-shadow:0 12px 48px rgba(0,0,0,.1)}
+.auth-card h2{font-size:26px;margin-bottom:6px}
+.auth-card .sub{color:var(--muted);font-size:14px;margin-bottom:32px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#374151}
+.field input,.field select{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:9px;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:.2s;background:var(--white);color:var(--text)}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn-full{width:100%;padding:14px;font-size:15px;justify-content:center;margin-top:4px}
+.auth-link{text-align:center;margin-top:20px;color:var(--muted);font-size:14px}
+.auth-link a{color:var(--blue);font-weight:600;text-decoration:none;cursor:pointer}
+.msg{text-align:center;margin-top:14px;font-size:14px;min-height:20px;font-weight:500}
+
+/* ── DASHBOARD ── */
+.dash-wrap{max-width:1080px;margin:40px auto;padding:0 24px}
+.welcome-card{background:var(--grad);border-radius:20px;padding:40px;color:#fff;margin-bottom:28px;position:relative;overflow:hidden}
+.welcome-card::after{content:'☁️';position:absolute;right:40px;top:50%;transform:translateY(-50%);font-size:100px;opacity:.15}
+.welcome-card h1{font-size:30px}
+.welcome-card p{opacity:.85;margin-top:6px;font-size:15px}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px}
+.ds{background:var(--white);border-radius:14px;padding:24px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.ds .val{font-size:34px;font-weight:700;color:var(--blue);font-family:'Space Grotesk',sans-serif}
+.ds .lbl{color:var(--muted);font-size:13px;margin-top:4px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.qb{background:var(--white);border-radius:16px;padding:28px;text-align:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.06);transition:.25s;border:2px solid transparent}
+.qb:hover{border-color:var(--blue);transform:translateY(-4px)}
+.qb .ic{font-size:36px;margin-bottom:10px}
+.qb p{font-size:14px;font-weight:600;color:var(--text)}
+
+/* ── QUIZ SETUP ── */
+.setup-wrap{max-width:960px;margin:44px auto;padding:0 24px}
+.setup-wrap h2{font-size:28px;margin-bottom:8px}
+.setup-wrap .sub{color:var(--muted);margin-bottom:32px;font-size:15px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin-bottom:40px}
+.cat-card{background:var(--white);border:2px solid var(--border);border-radius:15px;padding:26px 16px;text-align:center;cursor:pointer;transition:.22s}
+.cat-card:hover,.cat-card.picked{border-color:var(--blue);background:#EFF6FF}
+.cat-card .ic{font-size:40px;margin-bottom:10px}
+.cat-card h3{font-size:14px;font-weight:600}
+.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:600px}
+.diff-btn{background:var(--white);border:2px solid var(--border);border-radius:12px;padding:20px;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;transition:.22s;text-align:center}
+.diff-btn:hover,.diff-btn.picked{border-color:var(--blue);background:#EFF6FF;color:var(--blue)}
+.section-label{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+
+/* ── LOADING ── */
+.loading-wrap{text-align:center;padding:100px 24px}
+.spinner{font-size:64px;display:block;animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-wrap h2{font-size:24px;color:var(--blue);margin-top:24px}
+.loading-wrap p{color:var(--muted);margin-top:8px}
+.dots::after{content:'';animation:dots 1.4s infinite}
+@keyframes dots{0%{content:''}33%{content:'.'}66%{content:'..'}100%{content:'...'}}
+
+/* ── QUIZ ── */
+.quiz-wrap{max-width:720px;margin:40px auto;padding:0 24px}
+.q-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.q-info{font-size:14px;font-weight:600;color:var(--muted)}
+.timer-pill{background:var(--red);color:#fff;padding:8px 20px;border-radius:999px;font-weight:700;font-size:17px;font-family:'Space Grotesk',sans-serif;min-width:90px;text-align:center;transition:background .3s}
+.timer-pill.warn{background:#F59E0B}
+.progress-rail{background:var(--border);border-radius:999px;height:7px;margin-bottom:28px}
+.progress-fill{background:var(--grad);height:7px;border-radius:999px;transition:width .4s ease}
+.q-card{background:var(--white);border-radius:20px;padding:38px;box-shadow:0 4px 28px rgba(0,0,0,.09)}
+.q-label{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:10px}
+.q-text{font-size:19px;font-weight:600;line-height:1.55;margin-bottom:26px;font-family:'Space Grotesk',sans-serif}
+.opt-btn{width:100%;padding:14px 18px;margin-bottom:10px;border:2px solid var(--border);border-radius:11px;background:var(--white);font-size:14px;font-family:'Inter',sans-serif;text-align:left;cursor:pointer;transition:.18s;color:var(--text)}
+.opt-btn:hover{border-color:var(--blue);background:#EFF6FF}
+.opt-btn.sel{border-color:var(--blue);background:#EFF6FF;color:var(--blue);font-weight:600}
+.opt-btn.correct{border-color:var(--green);background:#F0FDF4;color:#166534;font-weight:600}
+.opt-btn.wrong{border-color:var(--red);background:#FEF2F2;color:#991B1B;font-weight:600}
+.q-navbtns{display:flex;justify-content:space-between;margin-top:22px}
+.flag-row{display:flex;align-items:center;gap:10px;margin-top:14px}
+.flag-btn{background:none;border:1.5px solid var(--border);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-family:'Inter',sans-serif;color:var(--muted);transition:.2s}
+.flag-btn:hover{border-color:var(--yellow);color:var(--yellow)}
+.flag-btn.flagged{border-color:var(--yellow);color:var(--yellow);background:#FFFBEB}
+.q-dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.q-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:var(--white);font-size:12px;font-weight:700;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center}
+.q-dot.answered{background:var(--blue);border-color:var(--blue);color:#fff}
+.q-dot.current{border-color:var(--blue);color:var(--blue)}
+.q-dot.flagged-dot{border-color:var(--yellow);background:#FFFBEB}
+.warn-banner{background:#FFF3CD;border:1.5px solid var(--yellow);border-radius:10px;padding:10px 16px;font-size:13px;color:#92400E;margin-bottom:16px;display:none;font-weight:500}
+
+/* ── RESULT ── */
+.result-wrap{max-width:700px;margin:48px auto;padding:0 24px;text-align:center}
+.score-ring{width:160px;height:160px;border-radius:50%;margin:0 auto 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;position:relative}
+.score-ring::before{content:'';position:absolute;inset:-4px;border-radius:50%;z-index:-1}
+.ring-ex{background:linear-gradient(135deg,#22C55E,#16A34A);color:#fff}
+.ring-gd{background:var(--grad);color:#fff}
+.ring-av{background:linear-gradient(135deg,#F59E0B,#D97706);color:#fff}
+.ring-pr{background:linear-gradient(135deg,#EF4444,#DC2626);color:#fff}
+.score-ring .big{font-size:46px;line-height:1;font-family:'Space Grotesk',sans-serif}
+.score-ring .sm{font-size:13px;opacity:.88}
+.grade-text{font-size:24px;font-weight:700;margin-bottom:24px}
+.res-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.rs{background:var(--white);border-radius:13px;padding:20px;box-shadow:0 3px 14px rgba(0,0,0,.07)}
+.rs .val{font-size:28px;font-weight:700;color:var(--blue);font-family:'Space Grotesk',sans-serif}
+.rs .lbl{color:var(--muted);font-size:13px;margin-top:3px}
+.ai-box{background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:14px;padding:20px 24px;margin-bottom:24px;text-align:left}
+.ai-box h4{color:var(--blue);font-size:15px;margin-bottom:8px}
+.ai-box p{font-size:14px;color:#1E40AF;line-height:1.6}
+.review-block{background:var(--white);border-radius:16px;padding:28px;box-shadow:0 3px 14px rgba(0,0,0,.07);text-align:left}
+.review-block h3{margin-bottom:18px;font-size:18px}
+.qitem{padding:14px 16px;border-radius:10px;margin-bottom:10px;font-size:14px;line-height:1.6}
+.qitem.c{background:#F0FDF4;border-left:4px solid var(--green)}
+.qitem.w{background:#FEF2F2;border-left:4px solid var(--red)}
+.qitem.s{background:var(--bg);border-left:4px solid #CBD5E1}
+.qitem strong{display:block;margin-bottom:4px}
+.btn-row{display:flex;gap:14px;justify-content:center;margin-bottom:28px;flex-wrap:wrap}
+
+/* ── LEADERBOARD ── */
+.lb-wrap{max-width:760px;margin:44px auto;padding:0 24px}
+.lb-wrap h2{font-size:28px;margin-bottom:6px}
+.lb-wrap .sub{color:var(--muted);margin-bottom:32px}
+.lb-top3{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:16px;margin-bottom:32px;align-items:end}
+.lb-podium{background:var(--white);border-radius:16px;padding:24px 16px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.lb-podium.gold{border-top:4px solid #F59E0B}
+.lb-podium.silver{border-top:4px solid #94A3B8}
+.lb-podium.bronze{border-top:4px solid #CD7C3A}
+.lb-podium .medal{font-size:36px;margin-bottom:8px}
+.lb-podium .name{font-weight:700;font-size:15px}
+.lb-podium .pts{color:var(--blue);font-weight:700;font-size:18px;font-family:'Space Grotesk',sans-serif}
+.lb-table{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.lb-row{display:grid;grid-template-columns:48px 1fr auto;align-items:center;padding:16px 24px;border-bottom:1px solid var(--border);transition:.2s}
+.lb-row:last-child{border-bottom:none}
+.lb-row:hover{background:#EFF6FF}
+.lb-row.me{background:#EFF6FF;font-weight:600}
+.lb-rank{font-weight:700;color:var(--muted);font-size:15px}
+.lb-name{font-size:15px}
+.lb-score{color:var(--blue);font-weight:700;font-family:'Space Grotesk',sans-serif}
+
+/* ── PROFILE ── */
+.prof-wrap{max-width:720px;margin:44px auto;padding:0 24px}
+.prof-header{background:var(--grad);border-radius:20px;padding:36px;color:#fff;text-align:center;margin-bottom:24px}
+.prof-avatar{width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 14px}
+.prof-header h2{font-size:24px}
+.prof-header p{opacity:.85;font-size:14px;margin-top:4px}
+.info-card{background:var(--white);border-radius:16px;padding:28px;box-shadow:0 4px 16px rgba(0,0,0,.07);margin-bottom:18px}
+.info-card h3{font-size:16px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.info-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bg);font-size:14px}
+.info-row:last-child{border-bottom:none}
+.info-row .k{color:var(--muted)}
+.info-row .v{font-weight:600}
+.badge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
+.badge{background:var(--bg);border-radius:12px;padding:16px;text-align:center;font-size:28px}
+.badge p{font-size:12px;color:var(--muted);margin-top:6px;font-weight:500}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .hero h1{font-size:36px}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .dash-stats,.quick-grid,.res-stats{grid-template-columns:repeat(2,1fr)}
+  .lb-top3{grid-template-columns:1fr}
+  .feat-section,.feat-grid{padding-left:20px;padding-right:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">☁️ CloudQuiz AI</div>
+  <div class="nav-user" id="navUser">
+    <button onclick="showScreen('landing')">Home</button>
+    <button onclick="showScreen('login')" id="navLogin">Login</button>
+    <button onclick="showScreen('register')" id="navReg" class="btn btn-primary btn-sm">Register</button>
+  </div>
+</nav>
+
+<!-- ══════════════ LANDING ══════════════ -->
+<div id="landing" class="screen active">
+  <div class="hero">
+    <div class="hero-badge">🤖 AI-Powered • ☁️ Cloud-Based • 🏆 Competitive</div>
+    <h1>Learn Smarter with<br><span>AI CloudQuiz</span></h1>
+    <p>10 unique AI-generated questions every attempt. Track your scores, climb the leaderboard, earn badges.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="showScreen('register')">🚀 Register Free</button>
+      <button class="btn btn-secondary" onclick="showScreen('login')">Login</button>
+    </div>
+    <p style="margin-top:18px;font-size:13px;color:var(--muted)">
+      Just want to try? <a onclick="showScreen('quizSetup')" style="color:var(--blue);font-weight:600;cursor:pointer;text-decoration:underline">Play as Guest →</a>
+    </p>
+  </div>
+
+  <section class="feat-section" style="background:var(--white)">
+    <h2>Everything you need to excel</h2>
+    <p>Built for students who want more than just a basic quiz</p>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="ic">🤖</div><h3>AI Question Generator</h3></div>
+      <div class="feat-card"><div class="ic">☁️</div><h3>Cloud Score History</h3></div>
+      <div class="feat-card"><div class="ic">🏆</div><h3>Live Leaderboard</h3></div>
+      <div class="feat-card"><div class="ic">📊</div><h3>Performance Analytics</h3></div>
+      <div class="feat-card"><div class="ic">🎯</div><h3>Adaptive Difficulty</h3></div>
+      <div class="feat-card"><div class="ic">🏅</div><h3>Badges & Rewards</h3></div>
+    </div>
+  </section>
+
+  <section class="stats-bar">
+    <div class="stat"><h2>1000+</h2><p>Students</p></div>
+    <div class="stat"><h2>500+</h2><p>Quizzes Taken</p></div>
+    <div class="stat"><h2>15</h2><p>Categories</p></div>
+    <div class="stat"><h2>98%</h2><p>Satisfaction</p></div>
+  </section>
+</div>
+
+<!-- ══════════════ REGISTER ══════════════ -->
+<div id="register" class="screen">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h2>☁️ Create Account</h2>
+      <p class="sub">Join CloudQuiz AI and start learning smarter</p>
+      <div class="field-row">
+        <div class="field"><label>Full Name</label><input type="text" id="reg-name" placeholder="Your full name"></div>
+        <div class="field"><label>Phone</label><input type="tel" id="reg-phone" placeholder="9876543210"></div>
+      </div>
+      <div class="field"><label>Email</label><input type="email" id="reg-email" placeholder="you@email.com"></div>
+      <div class="field"><label>Password</label><input type="password" id="reg-pass" placeholder="Min 6 characters"></div>
+      <div class="field-row">
+        <div class="field"><label>College</label><input type="text" id="reg-college" placeholder="College name"></div>
+        <div class="field"><label>Department</label><input type="text" id="reg-dept" placeholder="CSE"></div>
+      </div>
+      <div class="field">
+        <label>Year</label>
+        <select id="reg-year">
+          <option value="">Select Year</option>
+          <option>1st Year</option><option>2nd Year</option>
+          <option>3rd Year</option><option>4th Year</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="doRegister()">Create Account</button>
+      <div class="msg" id="reg-msg"></div>
+      <div class="auth-link">Already have an account? <a onclick="showScreen('login')">Login here</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ LOGIN ══════════════ -->
+<div id="login" class="screen">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h2>☁️ Welcome Back</h2>
+      <p class="sub">Login to continue your learning journey</p>
+      <div class="field"><label>Email</label><input type="email" id="log-email" placeholder="you@email.com"></div>
+      <div class="field"><label>Password</label><input type="password" id="log-pass" placeholder="Your password"></div>
+      <button class="btn btn-primary btn-full" onclick="doLogin()">Login</button>
+      <div class="msg" id="log-msg"></div>
+      <div class="auth-link">No account? <a onclick="showScreen('register')">Register here</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ DASHBOARD ══════════════ -->
+<div id="dashboard" class="screen">
+  <div class="dash-wrap">
+    <div class="welcome-card">
+      <h1>Welcome back, <span id="dash-name">Student</span>! 👋</h1>
+      <p>Ready to challenge yourself today?</p>
+    </div>
+    <div class="dash-stats">
+      <div class="ds"><div class="val" id="d-total">0</div><div class="lbl">Total Score</div></div>
+      <div class="ds"><div class="val" id="d-count">0</div><div class="lbl">Quizzes Taken</div></div>
+      <div class="ds"><div class="val" id="d-best">0%</div><div class="lbl">Best Score</div></div>
+      <div class="ds"><div class="val" id="d-badges">0</div><div class="lbl">Badges Earned</div></div>
+    </div>
+    <div class="quick-grid">
+      <div class="qb" onclick="showScreen('quizSetup')"><div class="ic">🎯</div><p>Start Quiz</p></div>
+      <div class="qb" onclick="showScreen('leaderboard')"><div class="ic">🏆</div><p>Leaderboard</p></div>
+      <div class="qb" onclick="showScreen('profile')"><div class="ic">👤</div><p>My Profile</p></div>
+      <div class="qb" onclick="doLogout()"><div class="ic">🚪</div><p>Logout</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ QUIZ SETUP ══════════════ -->
+<div id="quizSetup" class="screen">
+  <div class="setup-wrap">
+    <h2>Pick a Category</h2>
+    <p class="sub">AI will generate 10 brand-new questions just for you</p>
+    <div class="cat-grid" id="catGrid"></div>
+
+    <div id="diffSection" class="hidden">
+      <div class="section-label">Choose Difficulty</div>
+      <div class="diff-grid">
+        <button class="diff-btn" onclick="pickDiff('Easy')">🟢 Easy</button>
+        <button class="diff-btn" onclick="pickDiff('Medium')">🟡 Medium</button>
+        <button class="diff-btn" onclick="pickDiff('Hard')">🔴 Hard</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ LOADING ══════════════ -->
+<div id="loading" class="screen">
+  <div class="loading-wrap">
+    <span class="spinner">🤖</span>
+    <h2>Generating your quiz<span class="dots"></span></h2>
+    <p>AI is creating 10 unique questions for you</p>
+  </div>
+</div>
+
+<!-- ══════════════ QUIZ ══════════════ -->
+<div id="quiz" class="screen">
+  <div class="quiz-wrap">
+    <div class="warn-banner" id="tabWarn">⚠️ Tab switch detected! (<span id="warnCount">0</span>/3) — 3 warnings = auto submit.</div>
+    <div class="q-dots" id="qDots"></div>
+    <div class="q-topbar">
+      <div class="q-info" id="qInfo">Question 1 of 10</div>
+      <div class="timer-pill" id="timer">10:00</div>
+    </div>
+    <div class="progress-rail"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+    <div class="q-card">
+      <div class="q-label" id="qLabel"></div>
+      <div class="q-text" id="qText"></div>
+      <div id="opts"></div>
+    </div>
+    <div class="flag-row">
+      <button class="flag-btn" id="flagBtn" onclick="toggleFlag()">🚩 Flag Question</button>
+      <span style="font-size:13px;color:var(--muted)" id="flagNote"></span>
+    </div>
+    <div class="q-navbtns">
+      <button class="btn btn-outline" onclick="prevQ()">← Previous</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQ()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ RESULT ══════════════ -->
+<div id="result" class="screen">
+  <div class="result-wrap">
+    <h2 style="font-size:28px;margin-bottom:6px">Quiz Complete! 🎉</h2>
+    <p style="color:var(--muted);margin-bottom:28px" id="res-meta"></p>
+    <div class="score-ring" id="scoreRing">
+      <div class="big" id="res-pct">0%</div>
+      <div class="sm">Your Score</div>
+    </div>
+    <div class="grade-text" id="gradeText"></div>
+    <div class="res-stats">
+      <div class="rs"><div class="val" id="r-correct">0</div><div class="lbl">✅ Correct</div></div>
+      <div class="rs"><div class="val" id="r-wrong">0</div><div class="lbl">❌ Wrong</div></div>
+      <div class="rs"><div class="val" id="r-time">0s</div><div class="lbl">⏱️ Time</div></div>
+    </div>
+    <div class="ai-box" id="aiRecommend"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="showScreen('quizSetup')">🔄 New Quiz</button>
+      <button class="btn btn-secondary" onclick="showScreen('dashboard')">🏠 Dashboard</button>
+      <button class="btn btn-outline" onclick="showScreen('leaderboard')">🏆 Leaderboard</button>
+    </div>
+    <div class="review-block">
+      <h3>📋 Answer Review</h3>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ LEADERBOARD ══════════════ -->
+<div id="leaderboard" class="screen">
+  <div class="lb-wrap">
+    <h2>🏆 Leaderboard</h2>
+    <p class="sub">Top performers this week</p>
+    <div class="lb-top3" id="lbTop3"></div>
+    <div class="lb-table" id="lbTable"></div>
+    <div style="text-align:center;margin-top:20px">
+      <button class="btn btn-secondary" onclick="showScreen('dashboard')">← Back to Dashboard</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PROFILE ══════════════ -->
+<div id="profile" class="screen">
+  <div class="prof-wrap">
+    <div class="prof-header">
+      <div class="prof-avatar">👤</div>
+      <h2 id="prof-name">Student</h2>
+      <p id="prof-email">student@email.com</p>
+    </div>
+    <div class="info-card">
+      <h3>Academic Info</h3>
+      <div class="info-row"><span class="k">College</span><span class="v" id="prof-college">—</span></div>
+      <div class="info-row"><span class="k">Department</span><span class="v" id="prof-dept">—</span></div>
+      <div class="info-row"><span class="k">Year</span><span class="v" id="prof-year">—</span></div>
+      <div class="info-row"><span class="k">Phone</span><span class="v" id="prof-phone">—</span></div>
+    </div>
+    <div class="info-card">
+      <h3>Quiz Stats</h3>
+      <div class="info-row"><span class="k">Quizzes Taken</span><span class="v" id="prof-count">0</span></div>
+      <div class="info-row"><span class="k">Total Score</span><span class="v" id="prof-total">0</span></div>
+      <div class="info-row"><span class="k">Best Score</span><span class="v" id="prof-best">0%</span></div>
+      <div class="info-row"><span class="k">Member Since</span><span class="v" id="prof-since">—</span></div>
+    </div>
+    <div class="info-card">
+      <h3>Badges</h3>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+    <div style="text-align:center;margin-top:8px">
+      <button class="btn btn-outline" onclick="showScreen('dashboard')">← Dashboard</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  GEMINI API KEY — paste yours here
+// ═══════════════════════════════════════════
+const GEMINI_KEY = "YOUR_GEMINI_API_KEY_HERE";
+
+// ═══════════════════════════════════════════
+//  APP STATE (stored in localStorage)
+// ═══════════════════════════════════════════
+let currentUser = null;
+let questions = [], answers = [], flags = [], current = 0;
+let timeLeft = 600, timerID = null;
+let quizCategory = '', quizDifficulty = '';
+let tabWarnings = 0;
+
+// ── localStorage helpers ──
+function getUsers(){ return JSON.parse(localStorage.getItem('cq_users')||'{}') }
+function saveUsers(u){ localStorage.setItem('cq_users',JSON.stringify(u)) }
+function getLeaderboard(){ return JSON.parse(localStorage.getItem('cq_lb')||'[]') }
+function saveLB(d){ localStorage.setItem('cq_lb',JSON.stringify(d)) }
+function saveSession(u){ localStorage.setItem('cq_session',JSON.stringify(u)) }
+function loadSession(){ return JSON.parse(localStorage.getItem('cq_session')||'null') }
+function clearSession(){ localStorage.removeItem('cq_session') }
+
+// ── Screen router ──
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'))
+  document.getElementById(id).classList.add('active')
+  window.scrollTo(0,0)
+  if(id==='dashboard') refreshDash()
+  if(id==='leaderboard') renderLB()
+  if(id==='profile') renderProfile()
+}
+
+// ═══════════════════════════════════════════
+//  AUTH
+// ═══════════════════════════════════════════
+function doRegister(){
+  const name=v('reg-name'), phone=v('reg-phone'), email=v('reg-email'),
+        pass=v('reg-pass'), college=v('reg-college'), dept=v('reg-dept'), year=v('reg-year')
+  if(!name||!email||!pass||!college||!dept||!year)
+    return msg('reg-msg','⚠️ Please fill all fields.','#EF4444')
+  if(pass.length<6) return msg('reg-msg','⚠️ Password must be 6+ characters.','#EF4444')
+  const users=getUsers()
+  if(Object.values(users).find(u=>u.email===email))
+    return msg('reg-msg','❌ Email already registered.','#EF4444')
+  const uid='u_'+Date.now()
+  users[uid]={uid,name,phone,email,pass,college,dept,year,
+    totalScore:0,quizzesTaken:0,highScore:0,badges:[],
+    createdAt:new Date().toLocaleDateString('en-IN',{year:'numeric',month:'short',day:'numeric'})}
+  saveUsers(users)
+  currentUser=users[uid]; saveSession(currentUser)
+  msg('reg-msg','✅ Account created! Redirecting...','#22C55E')
+  setTimeout(()=>{ updateNav(); showScreen('dashboard') },1200)
+}
+
+function doLogin(){
+  const email=v('log-email'), pass=v('log-pass')
+  if(!email||!pass) return msg('log-msg','⚠️ Fill both fields.','#EF4444')
+  const users=getUsers()
+  const user=Object.values(users).find(u=>u.email===email&&u.pass===pass)
+  if(!user) return msg('log-msg','❌ Wrong email or password.','#EF4444')
+  currentUser=user; saveSession(user)
+  msg('log-msg','✅ Login successful!','#22C55E')
+  setTimeout(()=>{ updateNav(); showScreen('dashboard') },1000)
+}
+
+function doLogout(){ currentUser=null; clearSession(); updateNav(); showScreen('landing') }
+
+function updateNav(){
+  const nu=document.getElementById('navUser')
+  if(currentUser){
+    nu.innerHTML=`<span>Hi, ${currentUser.name.split(' ')[0]} 👋</span>
+      <button onclick="showScreen('dashboard')">Dashboard</button>
+      <button onclick="doLogout()">Logout</button>`
+  } else {
+    nu.innerHTML=`<button onclick="showScreen('login')">Login</button>
+      <button onclick="showScreen('register')" class="btn btn-primary btn-sm">Register</button>`
+  }
+}
+
+// ── Restore session on load — always start on landing ──
+window.addEventListener('load',()=>{
+  const s=loadSession()
+  if(s){ currentUser=s; updateNav() }
+  showScreen('landing')
+})
+
+// ═══════════════════════════════════════════
+//  DASHBOARD
+// ═══════════════════════════════════════════
+function refreshDash(){
+  if(!currentUser){ showScreen('landing'); return }
+  const u=getUsers()[currentUser.uid]||currentUser
+  document.getElementById('dash-name').textContent=u.name.split(' ')[0]
+  document.getElementById('d-total').textContent=u.totalScore||0
+  document.getElementById('d-count').textContent=u.quizzesTaken||0
+  document.getElementById('d-best').textContent=(u.highScore||0)+'%'
+  document.getElementById('d-badges').textContent=(u.badges||[]).length
+}
+
+// ═══════════════════════════════════════════
+//  QUIZ SETUP
+// ═══════════════════════════════════════════
+const CATS=[
+  {ic:'🤖',name:'AI & Machine Learning'},
+  {ic:'☁️',name:'Cloud Computing'},
+  {ic:'🛡️',name:'Cyber Security'},
+  {ic:'🔗',name:'Blockchain'},
+  {ic:'💻',name:'Programming'},
+  {ic:'🚀',name:'Space Technology'},
+  {ic:'👩‍💻',name:'Women in Technology'},
+  {ic:'🌿',name:'Green Computing'},
+  {ic:'💡',name:'Entrepreneurship'},
+  {ic:'🌍',name:'SDG & Sustainability'},
+  {ic:'📱',name:'Mobile Development'},
+  {ic:'🗄️',name:'Database Systems'},
+]
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const grid=document.getElementById('catGrid')
+  CATS.forEach(c=>{
+    const d=document.createElement('div')
+    d.className='cat-card'; d.dataset.name=c.name
+    d.innerHTML=`<div class="ic">${c.ic}</div><h3>${c.name}</h3>`
+    d.onclick=()=>pickCat(c.name,d)
+    grid.appendChild(d)
+  })
+})
+
+function pickCat(name,el){
+  document.querySelectorAll('.cat-card').forEach(c=>c.classList.remove('picked'))
+  el.classList.add('picked')
+  quizCategory=name
+  document.getElementById('diffSection').classList.remove('hidden')
+  document.getElementById('diffSection').scrollIntoView({behavior:'smooth',block:'center'})
+}
+
+function pickDiff(d){
+  document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('picked'))
+  event.target.classList.add('picked')
+  quizDifficulty=d
+  setTimeout(()=>startQuizFlow(),300)
+}
+
+// ═══════════════════════════════════════════
+//  BUILT-IN QUESTION BANK (works offline)
+// ═══════════════════════════════════════════
+const QUESTION_BANK = {
+  'AI & Machine Learning': {
+    Easy:[
+      {question:"What does AI stand for?",options:["A. Automated Intelligence","B. Artificial Intelligence","C. Applied Interface","D. Automated Interface"],answer:"B. Artificial Intelligence"},
+      {question:"Which of the following is a type of Machine Learning?",options:["A. Supervised Learning","B. Directed Learning","C. Manual Learning","D. Structured Learning"],answer:"A. Supervised Learning"},
+      {question:"What is a neural network modeled after?",options:["A. Computer circuits","B. The human brain","C. The internet","D. A decision tree"],answer:"B. The human brain"},
+      {question:"Which language is most popular for AI/ML development?",options:["A. Java","B. C++","C. Python","D. PHP"],answer:"C. Python"},
+      {question:"What does 'training a model' mean?",options:["A. Teaching a robot to walk","B. Feeding data to an algorithm so it learns patterns","C. Writing code for an AI","D. Testing software"],answer:"B. Feeding data to an algorithm so it learns patterns"},
+      {question:"What is overfitting in Machine Learning?",options:["A. Model performs well on training data but poorly on new data","B. Model is too simple","C. Model has too few parameters","D. Model trains too slowly"],answer:"A. Model performs well on training data but poorly on new data"},
+      {question:"Which of these is an example of supervised learning?",options:["A. Email spam detection","B. Customer segmentation","C. Anomaly detection","D. Recommendation systems"],answer:"A. Email spam detection"},
+      {question:"What is a dataset split into for ML?",options:["A. Input and Output","B. Training and Testing sets","C. Primary and Secondary","D. Raw and Processed"],answer:"B. Training and Testing sets"},
+      {question:"What does CNN stand for in deep learning?",options:["A. Computed Neural Network","B. Convolutional Neural Network","C. Connected Node Network","D. Core Neural Net"],answer:"B. Convolutional Neural Network"},
+      {question:"Which company created the TensorFlow library?",options:["A. Facebook","B. Microsoft","C. Google","D. Amazon"],answer:"C. Google"}
+    ],
+    Medium:[
+      {question:"What is the purpose of an activation function in a neural network?",options:["A. To initialize weights","B. To introduce non-linearity","C. To normalize inputs","D. To reduce learning rate"],answer:"B. To introduce non-linearity"},
+      {question:"Which algorithm is used for classification and regression tasks?",options:["A. K-Means","B. PCA","C. Random Forest","D. DBSCAN"],answer:"C. Random Forest"},
+      {question:"What does 'gradient descent' do in ML?",options:["A. Increases model complexity","B. Minimizes the loss function","C. Normalizes the dataset","D. Splits data into batches"],answer:"B. Minimizes the loss function"},
+      {question:"What is the vanishing gradient problem?",options:["A. Gradients become too large during backpropagation","B. Gradients become very small, making training slow or stuck","C. The model forgets training data","D. Loss function returns infinity"],answer:"B. Gradients become very small, making training slow or stuck"},
+      {question:"Which metric measures classification model performance using precision and recall?",options:["A. RMSE","B. R-squared","C. F1 Score","D. MAE"],answer:"C. F1 Score"},
+      {question:"What is transfer learning?",options:["A. Moving a model from one server to another","B. Using a pre-trained model on a new task","C. Training on multiple datasets","D. Sharing weights between users"],answer:"B. Using a pre-trained model on a new task"},
+      {question:"What does PCA stand for?",options:["A. Primary Component Analysis","B. Principal Component Analysis","C. Processed Component Array","D. Pattern Classification Algorithm"],answer:"B. Principal Component Analysis"},
+      {question:"What is a confusion matrix used for?",options:["A. Visualizing neural network layers","B. Evaluating classification model performance","C. Reducing dataset dimensions","D. Plotting loss curves"],answer:"B. Evaluating classification model performance"},
+      {question:"Which type of ML has no labeled training data?",options:["A. Supervised Learning","B. Reinforcement Learning","C. Unsupervised Learning","D. Semi-supervised Learning"],answer:"C. Unsupervised Learning"},
+      {question:"What is dropout in neural networks?",options:["A. Removing neurons permanently","B. Randomly disabling neurons during training to prevent overfitting","C. Reducing the learning rate","D. Removing outliers from data"],answer:"B. Randomly disabling neurons during training to prevent overfitting"}
+    ],
+    Hard:[
+      {question:"What is the VC dimension used to measure?",options:["A. Model accuracy","B. Capacity/complexity of a hypothesis class","C. Variance of data","D. Vector computation speed"],answer:"B. Capacity/complexity of a hypothesis class"},
+      {question:"In the attention mechanism, what are Q, K, V?",options:["A. Quality, Kernel, Value","B. Query, Key, Value","C. Queue, Kernel, Vector","D. Query, Knowledge, Variable"],answer:"B. Query, Key, Value"},
+      {question:"What does the Kullback-Leibler divergence measure?",options:["A. Distance between two neural network layers","B. Difference between two probability distributions","C. Gradient magnitude","D. Model loss on test set"],answer:"B. Difference between two probability distributions"},
+      {question:"Which optimization issue does Adam optimizer solve?",options:["A. Vanishing gradients only","B. Adapts learning rates per parameter using first and second moments","C. Prevents overfitting","D. Reduces dataset size"],answer:"B. Adapts learning rates per parameter using first and second moments"},
+      {question:"What is the role of the discriminator in a GAN?",options:["A. Generates fake images","B. Distinguishes real data from generated data","C. Encodes input features","D. Computes loss gradients"],answer:"B. Distinguishes real data from generated data"},
+      {question:"What problem does batch normalization solve?",options:["A. Overfitting","B. Internal covariate shift","C. Data imbalance","D. Underfitting"],answer:"B. Internal covariate shift"},
+      {question:"In BERT, what does MLM stand for?",options:["A. Multi-Layer Model","B. Masked Language Modeling","C. Multi-Label Matching","D. Memory-based Language Module"],answer:"B. Masked Language Modeling"},
+      {question:"What is the time complexity of training a linear SVM?",options:["A. O(n)","B. O(n log n)","C. O(n²) to O(n³)","D. O(2ⁿ)"],answer:"C. O(n²) to O(n³)"},
+      {question:"What is REINFORCE in reinforcement learning?",options:["A. A policy gradient algorithm","B. A value function approach","C. A model-based method","D. A Q-learning variant"],answer:"A. A policy gradient algorithm"},
+      {question:"What does SHAP stand for in ML explainability?",options:["A. Shared Hypothesis Approximation Protocol","B. SHapley Additive exPlanations","C. Supervised Heuristic Analysis Platform","D. Stochastic Heuristic for Activation Paths"],answer:"B. SHapley Additive exPlanations"}
+    ]
+  },
+  'Cloud Computing': {
+    Easy:[
+      {question:"What is Cloud Computing?",options:["A. Storing data on physical hard drives","B. Delivering computing services over the internet","C. Using offline servers","D. Installing software locally"],answer:"B. Delivering computing services over the internet"},
+      {question:"Which of these is NOT a major cloud provider?",options:["A. AWS","B. Google Cloud","C. Oracle","D. Mozilla"],answer:"D. Mozilla"},
+      {question:"What does SaaS stand for?",options:["A. Software as a System","B. Software as a Service","C. Storage as a Service","D. Server as a System"],answer:"B. Software as a Service"},
+      {question:"Which cloud model is used exclusively by one organization?",options:["A. Public Cloud","B. Hybrid Cloud","C. Private Cloud","D. Community Cloud"],answer:"C. Private Cloud"},
+      {question:"What does IaaS provide?",options:["A. Ready-to-use applications","B. Development platforms","C. Virtualized hardware infrastructure","D. Database services only"],answer:"C. Virtualized hardware infrastructure"},
+      {question:"Gmail is an example of which cloud service?",options:["A. IaaS","B. PaaS","C. SaaS","D. FaaS"],answer:"C. SaaS"},
+      {question:"What is a virtual machine?",options:["A. A physical computer","B. Software emulation of a physical computer","C. A cloud storage service","D. A type of database"],answer:"B. Software emulation of a physical computer"},
+      {question:"What does AWS stand for?",options:["A. Advanced Web Services","B. Amazon Web Services","C. Automated Web Systems","D. Applied Web Software"],answer:"B. Amazon Web Services"},
+      {question:"Which cloud deployment model combines public and private clouds?",options:["A. Community Cloud","B. Hybrid Cloud","C. Multi-Cloud","D. Distributed Cloud"],answer:"B. Hybrid Cloud"},
+      {question:"What is cloud scalability?",options:["A. Moving data to the cloud","B. Ability to increase or decrease resources on demand","C. Securing cloud data","D. Connecting multiple servers"],answer:"B. Ability to increase or decrease resources on demand"}
+    ],
+    Medium:[
+      {question:"What is auto-scaling in cloud computing?",options:["A. Manually adding servers","B. Automatically adjusting resources based on demand","C. Scaling down permanently","D. Backing up data automatically"],answer:"B. Automatically adjusting resources based on demand"},
+      {question:"What is a CDN used for?",options:["A. Database management","B. Delivering content faster by using geographically distributed servers","C. Cloud networking","D. Container deployment"],answer:"B. Delivering content faster by using geographically distributed servers"},
+      {question:"Which AWS service is used for object storage?",options:["A. EC2","B. RDS","C. S3","D. Lambda"],answer:"C. S3"},
+      {question:"What is serverless computing?",options:["A. Computing without any servers","B. Running code without managing servers; cloud handles infrastructure","C. Computing on local machines","D. Using containers only"],answer:"B. Running code without managing servers; cloud handles infrastructure"},
+      {question:"What does a Load Balancer do?",options:["A. Stores backup data","B. Distributes incoming traffic across multiple servers","C. Encrypts cloud data","D. Monitors cloud usage"],answer:"B. Distributes incoming traffic across multiple servers"},
+      {question:"What is containerization in cloud computing?",options:["A. Packing physical servers","B. Packaging applications with their dependencies into containers","C. Storing data in buckets","D. Using virtual machines only"],answer:"B. Packaging applications with their dependencies into containers"},
+      {question:"Which tool is used to manage containers at scale?",options:["A. Docker Compose","B. Kubernetes","C. Ansible","D. Terraform"],answer:"B. Kubernetes"},
+      {question:"What is cloud elasticity?",options:["A. Security of cloud services","B. Ability to dynamically acquire and release resources","C. Speed of cloud networks","D. Portability of cloud apps"],answer:"B. Ability to dynamically acquire and release resources"},
+      {question:"What is a Virtual Private Cloud (VPC)?",options:["A. A type of VPN","B. An isolated network section within a public cloud","C. A private cloud service","D. A container orchestration tool"],answer:"B. An isolated network section within a public cloud"},
+      {question:"What does PaaS provide to developers?",options:["A. Hardware only","B. A platform to build and deploy applications without managing infrastructure","C. Storage services only","D. Pre-built software applications"],answer:"B. A platform to build and deploy applications without managing infrastructure"}
+    ],
+    Hard:[
+      {question:"What is the CAP theorem in distributed cloud systems?",options:["A. Consistency, Availability, Partition tolerance — only two can be guaranteed","B. Cloud, API, Protocol standards","C. Compute, Archive, Processing model","D. Caching, Authentication, Performance"],answer:"A. Consistency, Availability, Partition tolerance — only two can be guaranteed"},
+      {question:"What is a multi-tenant architecture?",options:["A. Multiple clouds used simultaneously","B. Single software instance serving multiple customers with data isolation","C. Multiple virtual machines on one server","D. Running applications across regions"],answer:"B. Single software instance serving multiple customers with data isolation"},
+      {question:"What does CSPM stand for in cloud security?",options:["A. Cloud Security Posture Management","B. Cloud Service Provider Module","C. Cyber Security Protocol Manager","D. Cloud System Performance Monitor"],answer:"A. Cloud Security Posture Management"},
+      {question:"What is the difference between horizontal and vertical scaling?",options:["A. Horizontal adds more instances; vertical adds more power to existing instances","B. Horizontal increases CPU; vertical adds servers","C. Horizontal is for storage; vertical is for compute","D. No difference — they are the same"],answer:"A. Horizontal adds more instances; vertical adds more power to existing instances"},
+      {question:"What is a cloud service mesh?",options:["A. A network of CDN nodes","B. Infrastructure layer handling service-to-service communication in microservices","C. A container registry","D. A cloud monitoring tool"],answer:"B. Infrastructure layer handling service-to-service communication in microservices"},
+      {question:"In Kubernetes, what is a Pod?",options:["A. A cluster of nodes","B. The smallest deployable unit containing one or more containers","C. A storage volume","D. A load balancer component"],answer:"B. The smallest deployable unit containing one or more containers"},
+      {question:"What is FinOps in cloud computing?",options:["A. Financial fraud detection in the cloud","B. Practice of optimizing cloud costs through collaboration between finance and engineering","C. Cloud banking services","D. Cloud financial reporting tools"],answer:"B. Practice of optimizing cloud costs through collaboration between finance and engineering"},
+      {question:"What is a cloud-native application?",options:["A. An app that runs only on AWS","B. An app designed to exploit cloud features: microservices, containers, CI/CD","C. An app built using only cloud APIs","D. An app hosted on a private cloud"],answer:"B. An app designed to exploit cloud features: microservices, containers, CI/CD"},
+      {question:"What does the Shared Responsibility Model define?",options:["A. Cost sharing between cloud users","B. Security responsibilities divided between cloud provider and customer","C. Resource allocation across tenants","D. Backup responsibilities in hybrid clouds"],answer:"B. Security responsibilities divided between cloud provider and customer"},
+      {question:"What is egress cost in cloud computing?",options:["A. Cost of storing data","B. Cost of transferring data OUT of the cloud to the internet","C. Cost of ingesting data into the cloud","D. Cost of compute instances"],answer:"B. Cost of transferring data OUT of the cloud to the internet"}
+    ]
+  },
+  'Cyber Security': {
+    Easy:[
+      {question:"What does a firewall do?",options:["A. Speeds up internet connection","B. Monitors and controls incoming/outgoing network traffic","C. Stores passwords securely","D. Encrypts hard drives"],answer:"B. Monitors and controls incoming/outgoing network traffic"},
+      {question:"What is phishing?",options:["A. A type of virus","B. Tricking users into revealing sensitive info via fake emails or sites","C. Hacking a server directly","D. Stealing physical hardware"],answer:"B. Tricking users into revealing sensitive info via fake emails or sites"},
+      {question:"What does HTTPS stand for?",options:["A. HyperText Transfer Protocol Secured","B. High Transfer Protocol Secure","C. HyperText Protocol Standard","D. High-Speed Text Protocol Secure"],answer:"A. HyperText Transfer Protocol Secured"},
+      {question:"What is two-factor authentication (2FA)?",options:["A. Using two different passwords","B. Verifying identity with two separate methods","C. Logging in from two devices","D. Using a password and a username"],answer:"B. Verifying identity with two separate methods"},
+      {question:"What is malware?",options:["A. Outdated software","B. Malicious software designed to harm or exploit systems","C. A type of firewall","D. A cloud backup tool"],answer:"B. Malicious software designed to harm or exploit systems"},
+      {question:"What does VPN stand for?",options:["A. Virtual Private Network","B. Verified Protocol Network","C. Virtual Protected Node","D. Variable Private Network"],answer:"A. Virtual Private Network"},
+      {question:"What is ransomware?",options:["A. Software that speeds up your PC","B. Malware that encrypts files and demands payment for decryption","C. A type of spam email","D. A hacking tool for passwords"],answer:"B. Malware that encrypts files and demands payment for decryption"},
+      {question:"What is the goal of encryption?",options:["A. To speed up data transfer","B. To convert data into an unreadable format for unauthorized users","C. To compress files","D. To back up data automatically"],answer:"B. To convert data into an unreadable format for unauthorized users"},
+      {question:"What is a DDoS attack?",options:["A. Stealing login credentials","B. Overwhelming a server with traffic to make it unavailable","C. Installing malware on a device","D. Intercepting network communications"],answer:"B. Overwhelming a server with traffic to make it unavailable"},
+      {question:"Which is the strongest type of password?",options:["A. password123","B. YourName2000","C. P@ssw0rd","D. X#9kL!mQ2@vN"],answer:"D. X#9kL!mQ2@vN"}
+    ],
+    Medium:[
+      {question:"What is SQL injection?",options:["A. Injecting SQL code into a database to destroy it physically","B. Inserting malicious SQL code into input fields to manipulate a database","C. A method to speed up SQL queries","D. A database backup technique"],answer:"B. Inserting malicious SQL code into input fields to manipulate a database"},
+      {question:"What is a zero-day vulnerability?",options:["A. A vulnerability with no fix because it was just discovered","B. A vulnerability that is 0 days old","C. A vulnerability that takes zero seconds to exploit","D. A vulnerability in new software only"],answer:"A. A vulnerability with no fix because it was just discovered"},
+      {question:"What does OWASP stand for?",options:["A. Online Web Application Security Protocol","B. Open Web Application Security Project","C. Open Worldwide API Security Platform","D. Official Web Access Security Program"],answer:"B. Open Web Application Security Project"},
+      {question:"What is a man-in-the-middle (MITM) attack?",options:["A. Attacker physically intercepts a server","B. Attacker secretly intercepts and relays communication between two parties","C. Attacker creates a fake identity","D. Attacker steals database credentials"],answer:"B. Attacker secretly intercepts and relays communication between two parties"},
+      {question:"What is the purpose of penetration testing?",options:["A. Installing antivirus software","B. Simulating attacks to find and fix vulnerabilities before real attackers do","C. Monitoring network traffic","D. Encrypting sensitive data"],answer:"B. Simulating attacks to find and fix vulnerabilities before real attackers do"},
+      {question:"What is a honeypot in cybersecurity?",options:["A. A secure password vault","B. A decoy system designed to lure attackers and study their methods","C. A type of firewall","D. Encrypted cloud storage"],answer:"B. A decoy system designed to lure attackers and study their methods"},
+      {question:"What does XSS stand for?",options:["A. Cross-Site Scripting","B. Cross-System Security","C. Extended Security Script","D. External Session Service"],answer:"A. Cross-Site Scripting"},
+      {question:"What is the principle of least privilege?",options:["A. Users get all permissions by default","B. Users get only the minimum permissions needed to do their job","C. Admins can access everything","D. All systems share the same access level"],answer:"B. Users get only the minimum permissions needed to do their job"},
+      {question:"What is asymmetric encryption?",options:["A. Encryption using the same key for both encryption and decryption","B. Encryption using a public key to encrypt and a private key to decrypt","C. Encryption that only works on text","D. A weaker form of symmetric encryption"],answer:"B. Encryption using a public key to encrypt and a private key to decrypt"},
+      {question:"What does SIEM stand for?",options:["A. Security Information and Event Management","B. Secure Internet Event Monitor","C. System Intrusion and Event Manager","D. Software Information and Encryption Module"],answer:"A. Security Information and Event Management"}
+    ],
+    Hard:[
+      {question:"What is a return-oriented programming (ROP) attack?",options:["A. Reusing existing code snippets (gadgets) to bypass security controls like DEP","B. A scripting attack on web applications","C. Returning false values to bypass authentication","D. A type of SQL injection"],answer:"A. Reusing existing code snippets (gadgets) to bypass security controls like DEP"},
+      {question:"What is the difference between IDS and IPS?",options:["A. IDS detects threats; IPS detects and actively prevents them","B. IDS prevents threats; IPS only detects them","C. IDS works on networks; IPS works on hosts only","D. No difference — they are the same"],answer:"A. IDS detects threats; IPS detects and actively prevents them"},
+      {question:"What is a buffer overflow attack?",options:["A. Flooding a server with network packets","B. Writing more data to a buffer than it can hold, overwriting adjacent memory","C. Overloading a database with queries","D. Sending oversized HTTP requests"],answer:"B. Writing more data to a buffer than it can hold, overwriting adjacent memory"},
+      {question:"What does PKI stand for and what does it manage?",options:["A. Public Key Infrastructure — manages digital certificates and encryption keys","B. Private Key Integration — manages user passwords","C. Protocol Key Interface — manages network protocols","D. Public Knowledge Index — manages security policies"],answer:"A. Public Key Infrastructure — manages digital certificates and encryption keys"},
+      {question:"What is a timing side-channel attack?",options:["A. Attacking servers during off-peak hours","B. Inferring secret data by measuring how long cryptographic operations take","C. Exploiting time zones in authentication","D. A type of DDoS attack"],answer:"B. Inferring secret data by measuring how long cryptographic operations take"},
+      {question:"What is CSRF and how is it prevented?",options:["A. Cross-Site Request Forgery; prevented using anti-CSRF tokens","B. Cross-Site Resource Filtering; prevented using firewalls","C. Client-Side Request Fraud; prevented using HTTPS","D. Cross-Server Request Failure; prevented using load balancers"],answer:"A. Cross-Site Request Forgery; prevented using anti-CSRF tokens"},
+      {question:"What is threat modeling?",options:["A. Creating malware samples for research","B. Identifying, analyzing, and mitigating threats during system design","C. Building 3D models of attack paths","D. Training ML models to detect threats"],answer:"B. Identifying, analyzing, and mitigating threats during system design"},
+      {question:"What does the MITRE ATT&CK framework describe?",options:["A. Best practices for cloud security","B. Adversary tactics and techniques based on real-world observations","C. A scoring system for vulnerabilities","D. A firewall configuration standard"],answer:"B. Adversary tactics and techniques based on real-world observations"},
+      {question:"What is fuzzing in security testing?",options:["A. Obfuscating source code","B. Sending random/malformed inputs to find software vulnerabilities","C. Testing with encrypted payloads","D. Analyzing network packet headers"],answer:"B. Sending random/malformed inputs to find software vulnerabilities"},
+      {question:"What is a race condition vulnerability?",options:["A. A vulnerability exploited by speed of network","B. Exploiting a system when behavior depends on timing/sequence of events","C. Competing processes slowing down a server","D. A CPU overheating vulnerability"],answer:"B. Exploiting a system when behavior depends on timing/sequence of events"}
+    ]
+  },
+  'Programming': {
+    Easy:[
+      {question:"What is a variable in programming?",options:["A. A fixed value that never changes","B. A named storage location that holds data","C. A type of loop","D. A programming language"],answer:"B. A named storage location that holds data"},
+      {question:"What does HTML stand for?",options:["A. Hyper Text Markup Language","B. High Transfer Machine Language","C. Hyper Transfer Meta Language","D. Home Tool Markup Language"],answer:"A. Hyper Text Markup Language"},
+      {question:"Which symbol is used for single-line comments in Python?",options:["A. //","B. /*","C. #","D. --"],answer:"C. #"},
+      {question:"What is a function in programming?",options:["A. A variable that stores multiple values","B. A reusable block of code that performs a specific task","C. A type of loop","D. An error in code"],answer:"B. A reusable block of code that performs a specific task"},
+      {question:"What does CSS stand for?",options:["A. Computer Style Sheets","B. Cascading Style Sheets","C. Creative Style System","D. Coded Style Syntax"],answer:"B. Cascading Style Sheets"},
+      {question:"What is an array?",options:["A. A single value stored in memory","B. A collection of elements stored in a single variable","C. A type of function","D. A programming error"],answer:"B. A collection of elements stored in a single variable"},
+      {question:"Which of these is NOT a programming language?",options:["A. Python","B. Java","C. HTML","D. Ruby"],answer:"C. HTML"},
+      {question:"What does IDE stand for?",options:["A. Integrated Development Environment","B. Intelligent Design Editor","C. Internal Development Engine","D. Interface Design Extension"],answer:"A. Integrated Development Environment"},
+      {question:"What is a loop used for in programming?",options:["A. Storing multiple values","B. Repeating a block of code multiple times","C. Defining a function","D. Creating variables"],answer:"B. Repeating a block of code multiple times"},
+      {question:"What is the output of: print(2 ** 3) in Python?",options:["A. 6","B. 5","C. 8","D. 9"],answer:"C. 8"}
+    ],
+    Medium:[
+      {question:"What is the time complexity of binary search?",options:["A. O(n)","B. O(n²)","C. O(log n)","D. O(1)"],answer:"C. O(log n)"},
+      {question:"What is recursion?",options:["A. Repeating code using a for loop","B. A function that calls itself until a base case is reached","C. An infinite loop","D. A method for sorting arrays"],answer:"B. A function that calls itself until a base case is reached"},
+      {question:"What does OOP stand for?",options:["A. Object-Oriented Protocol","B. Object-Oriented Programming","C. Ordered Operation Protocol","D. Online Object Programming"],answer:"B. Object-Oriented Programming"},
+      {question:"Which data structure works on LIFO principle?",options:["A. Queue","B. Array","C. Stack","D. Linked List"],answer:"C. Stack"},
+      {question:"What is a REST API?",options:["A. A type of database","B. An architectural style for networked applications using HTTP methods","C. A programming language","D. A cloud storage service"],answer:"B. An architectural style for networked applications using HTTP methods"},
+      {question:"What is a pointer in C?",options:["A. A variable that stores a value","B. A variable that stores the memory address of another variable","C. A function parameter","D. A type of array"],answer:"B. A variable that stores the memory address of another variable"},
+      {question:"What is the purpose of Git?",options:["A. Running Python scripts","B. Version control — tracking changes in source code","C. Building user interfaces","D. Managing databases"],answer:"B. Version control — tracking changes in source code"},
+      {question:"What does SQL SELECT statement do?",options:["A. Deletes records from a database","B. Retrieves data from a database","C. Updates existing records","D. Creates a new table"],answer:"B. Retrieves data from a database"},
+      {question:"What is a deadlock in programming?",options:["A. A program that crashes on startup","B. When two or more processes wait for each other indefinitely","C. An infinite loop in a single thread","D. A memory leak in a program"],answer:"B. When two or more processes wait for each other indefinitely"},
+      {question:"What is polymorphism in OOP?",options:["A. Creating multiple objects from one class","B. Ability of objects to take on many forms through method overriding/overloading","C. Hiding internal implementation details","D. Inheriting from multiple classes"],answer:"B. Ability of objects to take on many forms through method overriding/overloading"}
+    ],
+    Hard:[
+      {question:"What is the difference between a process and a thread?",options:["A. A process is lightweight; a thread has its own memory","B. A thread is a unit within a process; processes have separate memory spaces","C. Threads cannot share data; processes share memory","D. No difference — both are the same"],answer:"B. A thread is a unit within a process; processes have separate memory spaces"},
+      {question:"What does the CAP theorem mean for distributed databases?",options:["A. You can only guarantee two of: Consistency, Availability, Partition tolerance","B. All three — Consistency, Availability, Performance — can always be achieved","C. CAP means Cache, API, Protocol in databases","D. Databases can always be consistent and available"],answer:"A. You can only guarantee two of: Consistency, Availability, Partition tolerance"},
+      {question:"What is memoization?",options:["A. A debugging technique","B. Caching the results of expensive function calls to avoid recomputation","C. A type of recursion","D. An encryption method"],answer:"B. Caching the results of expensive function calls to avoid recomputation"},
+      {question:"What is a Bloom filter used for?",options:["A. Filtering spam emails","B. Probabilistic data structure to test set membership with possible false positives","C. Image processing","D. Sorting large datasets"],answer:"B. Probabilistic data structure to test set membership with possible false positives"},
+      {question:"What does SOLID stand for in software design?",options:["A. Single responsibility, Open-closed, Liskov substitution, Interface segregation, Dependency inversion","B. System, Object, Logic, Interface, Design","C. Secure, Open, Layered, Independent, Distributed","D. Scalable, Optimized, Linked, Integrated, Dynamic"],answer:"A. Single responsibility, Open-closed, Liskov substitution, Interface segregation, Dependency inversion"},
+      {question:"What is the difference between deep copy and shallow copy?",options:["A. Shallow copy copies all nested objects; deep copy copies references only","B. Deep copy duplicates all nested objects; shallow copy copies only references","C. No difference — both copy all data","D. Deep copy is faster than shallow copy"],answer:"B. Deep copy duplicates all nested objects; shallow copy copies only references"},
+      {question:"What is tail call optimization?",options:["A. Optimizing the last line of a function","B. Reusing the stack frame for recursive calls where the recursive call is the last operation","C. Removing tail loops from code","D. An optimization for linked lists"],answer:"B. Reusing the stack frame for recursive calls where the recursive call is the last operation"},
+      {question:"What is eventual consistency in distributed systems?",options:["A. Data is always immediately consistent across all nodes","B. Given no new updates, all replicas will eventually converge to the same value","C. Data is consistent only at the primary node","D. Consistency is never guaranteed"],answer:"B. Given no new updates, all replicas will eventually converge to the same value"},
+      {question:"What is the purpose of a mutex?",options:["A. To speed up multi-threaded code","B. To ensure only one thread accesses a critical section at a time","C. To allocate memory to threads","D. To synchronize clocks across systems"],answer:"B. To ensure only one thread accesses a critical section at a time"},
+      {question:"What is Big O notation used for?",options:["A. Measuring exact runtime in seconds","B. Describing algorithm performance/complexity relative to input size","C. Counting lines of code","D. Measuring memory in bytes"],answer:"B. Describing algorithm performance/complexity relative to input size"}
+    ]
+  },
+  'Blockchain': {
+    Easy:[
+      {question:"What is a blockchain?",options:["A. A type of virus","B. A distributed ledger of records linked and secured using cryptography","C. A cloud storage system","D. A programming language"],answer:"B. A distributed ledger of records linked and secured using cryptography"},
+      {question:"What is Bitcoin?",options:["A. A social media platform","B. A decentralized digital cryptocurrency","C. A blockchain company","D. A cloud computing service"],answer:"B. A decentralized digital cryptocurrency"},
+      {question:"What is a cryptocurrency wallet?",options:["A. A physical wallet for digital coins","B. Software that stores public and private keys to manage crypto assets","C. A bank account for crypto","D. A type of blockchain"],answer:"B. Software that stores public and private keys to manage crypto assets"},
+      {question:"What does decentralization mean in blockchain?",options:["A. One central authority controls the network","B. No single authority controls the network — it is distributed","C. Data is stored in one location","D. Only verified users can join"],answer:"B. No single authority controls the network — it is distributed"},
+      {question:"What is a hash in blockchain?",options:["A. A type of cryptocurrency","B. A fixed-length output generated from input data by a hash function","C. A block of transactions","D. A user's wallet address"],answer:"B. A fixed-length output generated from input data by a hash function"},
+      {question:"Who created Bitcoin?",options:["A. Vitalik Buterin","B. Elon Musk","C. Satoshi Nakamoto","D. Bill Gates"],answer:"C. Satoshi Nakamoto"},
+      {question:"What is mining in cryptocurrency?",options:["A. Digging for physical coins","B. Using computing power to validate transactions and earn rewards","C. Buying cryptocurrency","D. Creating a new wallet"],answer:"B. Using computing power to validate transactions and earn rewards"},
+      {question:"What is Ethereum?",options:["A. A type of Bitcoin","B. A blockchain platform that supports smart contracts and dApps","C. A cloud storage service","D. A cryptocurrency exchange"],answer:"B. A blockchain platform that supports smart contracts and dApps"},
+      {question:"What is a node in a blockchain network?",options:["A. A transaction record","B. A computer that participates in the blockchain network","C. A type of cryptocurrency","D. A smart contract"],answer:"B. A computer that participates in the blockchain network"},
+      {question:"What makes blockchain data immutable?",options:["A. It is stored in the cloud","B. Each block contains the hash of the previous block, making alteration detectable","C. It uses strong passwords","D. Only admins can change it"],answer:"B. Each block contains the hash of the previous block, making alteration detectable"}
+    ],
+    Medium:[
+      {question:"What is a smart contract?",options:["A. A legal document stored online","B. Self-executing code on a blockchain that runs when predefined conditions are met","C. A contract between two crypto exchanges","D. An agreement signed digitally"],answer:"B. Self-executing code on a blockchain that runs when predefined conditions are met"},
+      {question:"What is Proof of Work (PoW)?",options:["A. A voting mechanism for blockchain","B. A consensus mechanism where miners solve complex puzzles to validate blocks","C. A method of staking cryptocurrency","D. A process to create new wallets"],answer:"B. A consensus mechanism where miners solve complex puzzles to validate blocks"},
+      {question:"What is Proof of Stake (PoS)?",options:["A. Miners compete using computing power","B. Validators are chosen based on the amount of cryptocurrency they stake","C. All nodes vote equally","D. Transactions are validated by a central authority"],answer:"B. Validators are chosen based on the amount of cryptocurrency they stake"},
+      {question:"What is a 51% attack?",options:["A. Hacking 51 nodes simultaneously","B. When one entity controls over 50% of a network's mining power and can manipulate it","C. A DDoS attack on 51 servers","D. Stealing 51% of a user's crypto"],answer:"B. When one entity controls over 50% of a network's mining power and can manipulate it"},
+      {question:"What is a DeFi application?",options:["A. A decentralized file storage app","B. A financial service built on blockchain without traditional intermediaries","C. A digital identity system","D. A type of NFT"],answer:"B. A financial service built on blockchain without traditional intermediaries"},
+      {question:"What is an NFT?",options:["A. A type of cryptocurrency","B. A non-fungible token representing unique digital ownership","C. A new financial transaction","D. A network file transfer protocol"],answer:"B. A non-fungible token representing unique digital ownership"},
+      {question:"What is a genesis block?",options:["A. The most recent block in a blockchain","B. The very first block in a blockchain","C. A block containing smart contracts","D. A block with failed transactions"],answer:"B. The very first block in a blockchain"},
+      {question:"What is the Merkle tree used for in blockchain?",options:["A. Encrypting wallets","B. Efficiently verifying the integrity of large amounts of data","C. Generating new coins","D. Connecting nodes in a network"],answer:"B. Efficiently verifying the integrity of large amounts of data"},
+      {question:"What is gas in Ethereum?",options:["A. The energy used by miners","B. A fee paid for computational resources to execute transactions on Ethereum","C. A type of token","D. The Ethereum block size"],answer:"B. A fee paid for computational resources to execute transactions on Ethereum"},
+      {question:"What is a public key in blockchain?",options:["A. A secret key used to sign transactions","B. A shareable address others can use to send cryptocurrency to you","C. A password for your wallet","D. The key used to mine blocks"],answer:"B. A shareable address others can use to send cryptocurrency to you"}
+    ],
+    Hard:[
+      {question:"What is the Byzantine Generals Problem and how does blockchain solve it?",options:["A. A network routing problem solved by TCP/IP","B. A consensus problem in distributed systems; blockchain solves it via PoW/PoS mechanisms","C. A cryptography problem solved by RSA","D. A database consistency issue solved by SQL"],answer:"B. A consensus problem in distributed systems; blockchain solves it via PoW/PoS mechanisms"},
+      {question:"What is sharding in blockchain?",options:["A. Splitting a blockchain into smaller pieces to improve scalability","B. Encrypting transaction data","C. Removing old blocks from the chain","D. Forking a blockchain network"],answer:"A. Splitting a blockchain into smaller pieces to improve scalability"},
+      {question:"What is a hard fork vs a soft fork?",options:["A. Hard fork: backward-compatible update; Soft fork: non-compatible","B. Hard fork: non-backward-compatible split; Soft fork: backward-compatible update","C. Both are the same type of blockchain update","D. Hard fork upgrades nodes; Soft fork upgrades wallets"],answer:"B. Hard fork: non-backward-compatible split; Soft fork: backward-compatible update"},
+      {question:"What is zero-knowledge proof in blockchain?",options:["A. Proving you know nothing about a transaction","B. Proving knowledge of data without revealing the data itself","C. A consensus mechanism with no validators","D. A method to delete transaction history"],answer:"B. Proving knowledge of data without revealing the data itself"},
+      {question:"What is the Lightning Network?",options:["A. A fast blockchain mining algorithm","B. A Layer 2 payment protocol on Bitcoin enabling fast, low-fee transactions off-chain","C. A type of smart contract on Ethereum","D. A DDoS protection for blockchain nodes"],answer:"B. A Layer 2 payment protocol on Bitcoin enabling fast, low-fee transactions off-chain"},
+      {question:"What is MEV (Maximal Extractable Value)?",options:["A. Maximum Ethereum Validator rewards","B. Profit miners/validators can extract by reordering, inserting, or censoring transactions","C. The maximum gas fee per block","D. Total value locked in DeFi protocols"],answer:"B. Profit miners/validators can extract by reordering, inserting, or censoring transactions"},
+      {question:"What is a reentrancy attack in smart contracts?",options:["A. A smart contract calling itself infinitely","B. An attacker exploiting a contract that calls external contracts before updating state","C. Replaying old transactions on the network","D. Stealing private keys via a smart contract"],answer:"B. An attacker exploiting a contract that calls external contracts before updating state"},
+      {question:"What is the purpose of the ERC-20 standard?",options:["A. It defines rules for NFTs on Ethereum","B. It defines a standard interface for fungible tokens on Ethereum","C. It is the Ethereum consensus protocol","D. It specifies gas pricing rules"],answer:"B. It defines a standard interface for fungible tokens on Ethereum"},
+      {question:"What is DAG (Directed Acyclic Graph) in blockchain context?",options:["A. A database design pattern","B. An alternative to traditional blockchain where transactions confirm each other (used in IOTA)","C. A cryptographic hashing algorithm","D. A type of smart contract structure"],answer:"B. An alternative to traditional blockchain where transactions confirm each other (used in IOTA)"},
+      {question:"What does TVL mean in DeFi?",options:["A. Total Virtual Ledger","B. Total Value Locked — the total crypto deposited in a DeFi protocol","C. Transaction Validation Level","D. Token Volume Limit"],answer:"B. Total Value Locked — the total crypto deposited in a DeFi protocol"}
+    ]
+  },
+  'Space Technology': {
+    Easy:[
+      {question:"What is a satellite?",options:["A. A rocket fuel type","B. An object placed in orbit around a planet to collect and transmit data","C. A type of telescope","D. A space station module"],answer:"B. An object placed in orbit around a planet to collect and transmit data"},
+      {question:"What was the first artificial satellite launched into space?",options:["A. Apollo 11","B. Hubble","C. Sputnik 1","D. Voyager 1"],answer:"C. Sputnik 1"},
+      {question:"Who was the first human to walk on the Moon?",options:["A. Yuri Gagarin","B. Buzz Aldrin","C. Neil Armstrong","D. Michael Collins"],answer:"C. Neil Armstrong"},
+      {question:"What is NASA?",options:["A. National Aeronautics and Space Administration","B. National Astronomy and Science Agency","C. North American Space Authority","D. National Aerospace and Satellite Agency"],answer:"A. National Aeronautics and Space Administration"},
+      {question:"What is the closest star to Earth?",options:["A. Sirius","B. Betelgeuse","C. The Sun","D. Proxima Centauri"],answer:"C. The Sun"},
+      {question:"What is a light-year?",options:["A. The time light takes to reach Earth from the Moon","B. The distance light travels in one year","C. The speed of light per second","D. The brightness of a star"],answer:"B. The distance light travels in one year"},
+      {question:"What planet is known as the Red Planet?",options:["A. Venus","B. Jupiter","C. Mars","D. Saturn"],answer:"C. Mars"},
+      {question:"What is the International Space Station (ISS)?",options:["A. A space telescope","B. A habitable satellite where astronauts live and conduct research","C. A Mars rover","D. A rocket launch facility"],answer:"B. A habitable satellite where astronauts live and conduct research"},
+      {question:"What force keeps planets in orbit around the Sun?",options:["A. Magnetic force","B. Gravity","C. Solar wind","D. Nuclear force"],answer:"B. Gravity"},
+      {question:"What is a black hole?",options:["A. A region of space with no stars","B. A region where gravity is so strong that nothing, not even light, can escape","C. A dark nebula","D. An empty galaxy"],answer:"B. A region where gravity is so strong that nothing, not even light, can escape"}
+    ],
+    Medium:[
+      {question:"What is orbital velocity?",options:["A. Speed needed to escape Earth's gravity completely","B. The speed an object must travel to maintain orbit around a celestial body","C. The velocity of a rocket at launch","D. The speed of light in space"],answer:"B. The speed an object must travel to maintain orbit around a celestial body"},
+      {question:"What is the Hubble Space Telescope used for?",options:["A. Monitoring weather from space","B. Observing distant galaxies, stars, and other astronomical objects","C. Tracking satellites","D. Communicating with Mars rovers"],answer:"B. Observing distant galaxies, stars, and other astronomical objects"},
+      {question:"What is escape velocity from Earth?",options:["A. 7.9 km/s","B. 11.2 km/s","C. 28.0 km/s","D. 3.0 km/s"],answer:"B. 11.2 km/s"},
+      {question:"What is a geosynchronous orbit?",options:["A. An orbit at the same speed as Earth's rotation, appearing stationary over one point","B. An orbit that passes over both poles","C. A low Earth orbit","D. An orbit beyond the Moon"],answer:"A. An orbit at the same speed as Earth's rotation, appearing stationary over one point"},
+      {question:"What does ISRO stand for?",options:["A. Indian Satellite and Research Organization","B. Indian Space Research Organisation","C. International Space Research Organization","D. Indian Satellite Relay Operations"],answer:"B. Indian Space Research Organisation"},
+      {question:"What was the Chandrayaan-3 mission?",options:["A. India's first Mars mission","B. India's lunar mission that successfully landed near the Moon's south pole","C. A satellite launched for weather prediction","D. India's first crewed space mission"],answer:"B. India's lunar mission that successfully landed near the Moon's south pole"},
+      {question:"What is a rocket propellant?",options:["A. A material used for heat shielding","B. A substance that reacts to produce thrust by ejecting mass at high speed","C. The fuel for satellite solar panels","D. A navigation system component"],answer:"B. A substance that reacts to produce thrust by ejecting mass at high speed"},
+      {question:"What is the Karman Line?",options:["A. The boundary between Earth's atmosphere and outer space at 100 km altitude","B. The orbit of the ISS","C. The distance to the Moon","D. The edge of the solar system"],answer:"A. The boundary between Earth's atmosphere and outer space at 100 km altitude"},
+      {question:"What are SpaceX's Starlink satellites designed to provide?",options:["A. GPS navigation","B. Global broadband internet coverage","C. Weather forecasting","D. Military surveillance"],answer:"B. Global broadband internet coverage"},
+      {question:"What is the Voyager 1 spacecraft famous for?",options:["A. Landing on Mars","B. Being the first human-made object to enter interstellar space","C. Orbiting Jupiter","D. Returning Moon samples"],answer:"B. Being the first human-made object to enter interstellar space"}
+    ],
+    Hard:[
+      {question:"What is the Tsiolkovsky rocket equation?",options:["A. Δv = Isp × g₀ × ln(m₀/mf) — relates velocity change to fuel mass ratio","B. F = ma applied to rockets","C. P = mv for momentum in space","D. E = mc² for nuclear propulsion"],answer:"A. Δv = Isp × g₀ × ln(m₀/mf) — relates velocity change to fuel mass ratio"},
+      {question:"What is gravitational time dilation?",options:["A. Gravity causes objects to slow down in space","B. Time passes slower in stronger gravitational fields as predicted by General Relativity","C. Planets take longer to orbit in deeper space","D. Black holes stop time completely"],answer:"B. Time passes slower in stronger gravitational fields as predicted by General Relativity"},
+      {question:"What is the Hohmann transfer orbit?",options:["A. A direct rocket path to another planet","B. A fuel-efficient elliptical orbit used to transfer between two circular orbits","C. The orbit used by the ISS","D. A polar orbit used for Earth observation"],answer:"B. A fuel-efficient elliptical orbit used to transfer between two circular orbits"},
+      {question:"What causes a gamma-ray burst (GRB)?",options:["A. Solar flares from our Sun","B. Extremely energetic explosions from collapsing massive stars or neutron star mergers","C. Collision of asteroids","D. Black holes absorbing matter"],answer:"B. Extremely energetic explosions from collapsing massive stars or neutron star mergers"},
+      {question:"What is the Event Horizon Telescope (EHT) known for?",options:["A. Tracking near-Earth asteroids","B. Capturing the first image of a black hole's shadow","C. Measuring dark energy","D. Mapping the cosmic microwave background"],answer:"B. Capturing the first image of a black hole's shadow"},
+      {question:"What is solar sail propulsion?",options:["A. Using solar energy to generate rocket fuel","B. Using radiation pressure from sunlight on a large reflective sail to propel spacecraft","C. Flying through solar wind streams","D. Harvesting energy from solar flares"],answer:"B. Using radiation pressure from sunlight on a large reflective sail to propel spacecraft"},
+      {question:"What is the Fermi Paradox?",options:["A. The paradox of light speed being constant","B. The contradiction between high probability of extraterrestrial life and the lack of evidence","C. The impossibility of traveling faster than light","D. The paradox of time dilation in space"],answer:"B. The contradiction between high probability of extraterrestrial life and the lack of evidence"},
+      {question:"What is dark matter?",options:["A. Matter inside black holes","B. Invisible matter that makes up ~27% of the universe, detected only through gravitational effects","C. Matter that absorbs all light","D. The matter between galaxies"],answer:"B. Invisible matter that makes up ~27% of the universe, detected only through gravitational effects"},
+      {question:"What is specific impulse (Isp) in rocket engineering?",options:["A. The total thrust of a rocket engine","B. A measure of rocket engine efficiency — thrust produced per unit of propellant per second","C. The impulse needed to reach orbit","D. The fuel efficiency of a satellite"],answer:"B. A measure of rocket engine efficiency — thrust produced per unit of propellant per second"},
+      {question:"What is the Big Bang Nucleosynthesis?",options:["A. The explosion that created the universe","B. The formation of light elements (H, He, Li) in the first minutes after the Big Bang","C. Nuclear reactions inside stars","D. The creation of heavy elements in supernovae"],answer:"B. The formation of light elements (H, He, Li) in the first minutes after the Big Bang"}
+    ]
+  }
+};
+
+// Fallback for categories without a bank — picks from nearest available
+function getFallbackQuestions(cat, diff){
+  const available = Object.keys(QUESTION_BANK);
+  const key = available.find(k => cat.toLowerCase().includes(k.split(' ')[0].toLowerCase())) || available[0];
+  return QUESTION_BANK[key][diff] || QUESTION_BANK[key]['Medium'];
+}
+
+// ═══════════════════════════════════════════
+//  AI QUESTION GENERATION (with offline fallback)
+// ═══════════════════════════════════════════
+async function startQuizFlow(){
+  // Allow guest play — score just won't be saved
+  showScreen('loading')
+
+  // Try AI first, fallback to built-in bank
+  const hasKey = GEMINI_KEY && GEMINI_KEY !== 'YOUR_GEMINI_API_KEY_HERE';
+
+  if(hasKey){
+    await tryAIGeneration();
+  } else {
+    loadBuiltInQuiz();
+  }
+}
+
+async function tryAIGeneration(){
+  const prompt=`Generate exactly 10 multiple choice questions about "${quizCategory}" at "${quizDifficulty}" difficulty level for engineering students.
+Return ONLY a valid JSON array. No explanation. No markdown. No backticks. Just the raw JSON.
+Format: [{"question":"...","options":["A. ...","B. ...","C. ...","D. ..."],"answer":"A. ..."}]
+Rules: All 10 must be different. Cover different subtopics. Make them educational and accurate.`
+
+  try{
+    const res=await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_KEY}`,
+      {method:'POST',headers:{'Content-Type':'application/json'},
+       body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})}
+    )
+    const data=await res.json()
+    if(data.error) throw new Error(data.error.message)
+    let raw=data.candidates[0].content.parts[0].text.trim()
+    raw=raw.replace(/```json|```/g,'').trim()
+    const parsed=JSON.parse(raw)
+    if(!Array.isArray(parsed)||parsed.length<5) throw new Error('Bad response')
+    launchQuiz(parsed)
+  } catch(err){
+    // Silently fall back to built-in questions
+    loadBuiltInQuiz()
+  }
+}
+
+function loadBuiltInQuiz(){
+  let bank = null;
+  if(QUESTION_BANK[quizCategory] && QUESTION_BANK[quizCategory][quizDifficulty]){
+    bank = QUESTION_BANK[quizCategory][quizDifficulty];
+  } else if(QUESTION_BANK[quizCategory]){
+    bank = QUESTION_BANK[quizCategory]['Medium'];
+  } else {
+    bank = getFallbackQuestions(quizCategory, quizDifficulty);
+  }
+  // Shuffle the 10 questions so order is different each time
+  const shuffled = [...bank].sort(()=>Math.random()-0.5);
+  launchQuiz(shuffled);
+}
+
+function launchQuiz(qs){
+  questions=qs
+  answers=new Array(questions.length).fill(null)
+  flags=new Array(questions.length).fill(false)
+  current=0; timeLeft=600; tabWarnings=0
+  buildDots()
+  showScreen('quiz')
+  renderQ()
+  startTimer()
+  setupTabDetection()
+}
+
+// ═══════════════════════════════════════════
+//  QUIZ ENGINE
+// ═══════════════════════════════════════════
+function buildDots(){
+  const dotsDiv=document.getElementById('qDots'); dotsDiv.innerHTML=''
+  questions.forEach((_,i)=>{
+    const d=document.createElement('button'); d.className='q-dot'; d.textContent=i+1
+    d.onclick=()=>{current=i;renderQ()}; dotsDiv.appendChild(d)
+  })
+  updateDots()
+}
+
+function updateDots(){
+  document.querySelectorAll('.q-dot').forEach((d,i)=>{
+    d.className='q-dot'+(i===current?' current':'')+(answers[i]?' answered':'')+(flags[i]?' flagged-dot':'')
+  })
+}
+
+function renderQ(){
+  const q=questions[current], total=questions.length
+  document.getElementById('qInfo').textContent=`Question ${current+1} of ${total}`
+  document.getElementById('qLabel').textContent=`${quizCategory} • ${quizDifficulty}`
+  document.getElementById('qText').textContent=q.question
+  document.getElementById('progFill').style.width=`${((current+1)/total)*100}%`
+  document.getElementById('nextBtn').textContent=current===total-1?'Submit Quiz ✓':'Next →'
+  const flagBtn=document.getElementById('flagBtn')
+  flagBtn.className='flag-btn'+(flags[current]?' flagged':'')
+  flagBtn.textContent=flags[current]?'🚩 Flagged':'🚩 Flag Question'
+  document.getElementById('flagNote').textContent=flags[current]?'Marked for review':''
+  const opts=document.getElementById('opts'); opts.innerHTML=''
+  q.options.forEach(opt=>{
+    const b=document.createElement('button')
+    b.className='opt-btn'+(answers[current]===opt?' sel':'')
+    b.textContent=opt
+    b.onclick=()=>{ answers[current]=opt; renderQ(); updateDots() }
+    opts.appendChild(b)
+  })
+  updateDots()
+}
+
+function nextQ(){ current<questions.length-1?(current++,renderQ()):submitQuiz() }
+function prevQ(){ if(current>0){current--;renderQ()} }
+function toggleFlag(){ flags[current]=!flags[current]; renderQ() }
+
+function startTimer(){
+  clearInterval(timerID)
+  timerID=setInterval(()=>{
+    timeLeft--
+    const m=String(Math.floor(timeLeft/60)).padStart(2,'0')
+    const s=String(timeLeft%60).padStart(2,'0')
+    const el=document.getElementById('timer')
+    el.textContent=`${m}:${s}`
+    el.className='timer-pill'+(timeLeft<=120?' warn':'')
+    if(timeLeft<=0) submitQuiz()
+  },1000)
+}
+
+function setupTabDetection(){
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden&&document.getElementById('quiz').classList.contains('active')){
+      tabWarnings++
+      const wb=document.getElementById('tabWarn')
+      document.getElementById('warnCount').textContent=tabWarnings
+      wb.style.display='block'
+      if(tabWarnings>=3) submitQuiz()
+    }
+  })
+}
+
+// ═══════════════════════════════════════════
+//  SUBMIT + RESULT
+// ═══════════════════════════════════════════
+function submitQuiz(){
+  clearInterval(timerID)
+  let correct=0
+  questions.forEach((q,i)=>{ if(answers[i]===q.answer) correct++ })
+  const total=questions.length
+  const pct=Math.round((correct/total)*100)
+  const timeTaken=600-timeLeft
+
+  // Save to user
+  if(currentUser){
+    const users=getUsers()
+    const u=users[currentUser.uid]
+    if(u){
+      u.totalScore=(u.totalScore||0)+pct
+      u.quizzesTaken=(u.quizzesTaken||0)+1
+      u.highScore=Math.max(u.highScore||0,pct)
+      // Badge logic
+      if(pct===100 && !u.badges.includes('Perfect')) u.badges.push('Perfect')
+      if(u.quizzesTaken>=5 && !u.badges.includes('Dedicated')) u.badges.push('Dedicated')
+      if(pct>=80 && !u.badges.includes('High Scorer')) u.badges.push('High Scorer')
+      if(u.quizzesTaken>=1 && !u.badges.includes('First Quiz')) u.badges.push('First Quiz')
+      saveUsers(users)
+      currentUser=u; saveSession(u)
+    }
+    // Update leaderboard
+    const lb=getLeaderboard()
+    const idx=lb.findIndex(e=>e.uid===currentUser.uid)
+    const entry={uid:currentUser.uid,name:currentUser.name,college:currentUser.college,
+                 totalScore:currentUser.totalScore,quizzesTaken:currentUser.quizzesTaken}
+    idx>=0?lb[idx]=entry:lb.push(entry)
+    lb.sort((a,b)=>b.totalScore-a.totalScore)
+    saveLB(lb)
+  }
+
+  // Render result
+  document.getElementById('res-meta').textContent=`${quizCategory} • ${quizDifficulty}`
+  document.getElementById('res-pct').textContent=pct+'%'
+  document.getElementById('r-correct').textContent=correct
+  document.getElementById('r-wrong').textContent=total-correct
+  document.getElementById('r-time').textContent=fmtTime(timeTaken)
+
+  const ring=document.getElementById('scoreRing')
+  let grade='', ringClass=''
+  if(pct>=80){grade='🏆 Excellent!';ringClass='ring-ex'}
+  else if(pct>=60){grade='👍 Good Job!';ringClass='ring-gd'}
+  else if(pct>=40){grade='📚 Keep Practicing';ringClass='ring-av'}
+  else{grade='💪 Try Harder!';ringClass='ring-pr'}
+  ring.className='score-ring '+ringClass
+  document.getElementById('gradeText').textContent=grade
+
+  // AI recommendation
+  const ai=document.getElementById('aiRecommend')
+  const recs={
+    'AI & Machine Learning':'Study neural networks and deep learning fundamentals on fast.ai or Coursera.',
+    'Cloud Computing':'Practice AWS/GCP free tier labs. Focus on IAM, S3, and compute services.',
+    'Cyber Security':'Try TryHackMe or HackTheBox beginner rooms to reinforce concepts.',
+    'Blockchain':'Read the original Bitcoin whitepaper and practice Solidity on Remix IDE.',
+    'Programming':'Solve daily challenges on LeetCode or HackerRank to sharpen your skills.',
+    'Space Technology':'Explore NASA\'s open data portal and SpaceX mission archives.',
+  }
+  const rec=recs[quizCategory]||'Review your weak areas and take another quiz tomorrow!'
+  ai.innerHTML=`<h4>🤖 AI Recommendation</h4><p>${pct<60?'You need more practice. ':pct<80?'Good effort! ':
+    'Outstanding! '}${rec}</p>`
+
+  // Review
+  const rl=document.getElementById('reviewList'); rl.innerHTML=''
+  questions.forEach((q,i)=>{
+    const ua=answers[i], cor=ua===q.answer, skip=!ua
+    const d=document.createElement('div')
+    d.className='qitem '+(skip?'s':cor?'c':'w')
+    d.innerHTML=`<strong>Q${i+1}: ${q.question}</strong>
+      Your answer: <b>${ua||'Skipped'}</b>${!cor&&!skip?`<br>Correct: <b>${q.answer}</b>`:''}`
+    rl.appendChild(d)
+  })
+
+  showScreen('result')
+}
+
+// ═══════════════════════════════════════════
+//  LEADERBOARD
+// ═══════════════════════════════════════════
+function renderLB(){
+  const lb=getLeaderboard()
+  if(lb.length===0){
+    document.getElementById('lbTop3').innerHTML='<p style="color:var(--muted);text-align:center;grid-column:1/-1">No scores yet. Be the first!</p>'
+    document.getElementById('lbTable').innerHTML=''
+    return
+  }
+  const medals=[{cls:'gold',m:'🥇'},{cls:'silver',m:'🥈'},{cls:'bronze',m:'🥉'}]
+  const top3=lb.slice(0,3)
+  const order=top3.length===3?[1,0,2]:top3.map((_,i)=>i)
+  document.getElementById('lbTop3').innerHTML=order.map(i=>{
+    if(!top3[i]) return ''
+    const {cls,m}=medals[i]
+    return `<div class="lb-podium ${cls}"><div class="medal">${m}</div>
+      <div class="name">${top3[i].name}</div>
+      <div class="pts">${top3[i].totalScore} pts</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px">${top3[i].college||''}</div></div>`
+  }).join('')
+  document.getElementById('lbTable').innerHTML=lb.map((e,i)=>
+    `<div class="lb-row${currentUser&&e.uid===currentUser.uid?' me':''}">
+      <span class="lb-rank">#${i+1}</span>
+      <span class="lb-name">${e.name}${currentUser&&e.uid===currentUser.uid?' (You)':''}<br>
+        <span style="font-size:12px;color:var(--muted)">${e.quizzesTaken} quizzes</span></span>
+      <span class="lb-score">${e.totalScore} pts</span>
+    </div>`
+  ).join('')
+}
+
+// ═══════════════════════════════════════════
+//  PROFILE
+// ═══════════════════════════════════════════
+function renderProfile(){
+  if(!currentUser){showScreen('landing');return}
+  const u=getUsers()[currentUser.uid]||currentUser
+  document.getElementById('prof-name').textContent=u.name
+  document.getElementById('prof-email').textContent=u.email
+  document.getElementById('prof-college').textContent=u.college||'—'
+  document.getElementById('prof-dept').textContent=u.dept||'—'
+  document.getElementById('prof-year').textContent=u.year||'—'
+  document.getElementById('prof-phone').textContent=u.phone||'—'
+  document.getElementById('prof-count').textContent=u.quizzesTaken||0
+  document.getElementById('prof-total').textContent=u.totalScore||0
+  document.getElementById('prof-best').textContent=(u.highScore||0)+'%'
+  document.getElementById('prof-since').textContent=u.createdAt||'—'
+  const BADGE_INFO={
+    'First Quiz':{ic:'🎯',lbl:'First Quiz'},
+    'High Scorer':{ic:'⭐',lbl:'High Scorer'},
+    'Dedicated':{ic:'🔥',lbl:'Dedicated'},
+    'Perfect':{ic:'💯',lbl:'Perfect Score'}
+  }
+  const bg=document.getElementById('badgeGrid'); bg.innerHTML=''
+  const badges=u.badges||[]
+  if(badges.length===0){
+    bg.innerHTML='<p style="color:var(--muted);font-size:14px;grid-column:1/-1">Complete quizzes to earn badges!</p>'
+  } else {
+    badges.forEach(b=>{
+      const info=BADGE_INFO[b]||{ic:'🏅',lbl:b}
+      bg.innerHTML+=`<div class="badge">${info.ic}<p>${info.lbl}</p></div>`
+    })
+  }
+}
+
+// ═══════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════
+function v(id){return document.getElementById(id).value.trim()}
+function msg(id,text,color){const el=document.getElementById(id);el.textContent=text;el.style.color=color}
+function fmtTime(s){return s>=60?Math.floor(s/60)+'m '+( s%60)+'s':s+'s'}
+</script>
+</body>
+</html>
